@@ -1825,3 +1825,117 @@ textarea {
     flex-shrink: 0;
   }
 }
+/* Échelle des heures toujours visible lors du défilement horizontal */
+.gcal-time-col {
+  position: sticky;
+  left: 0;
+  z-index: 16;
+  background: var(--surface-elevated);
+  box-shadow: 2px 0 6px rgba(24, 21, 18, 0.06);
+}
+
+.gcal-corner-cell {
+  position: sticky;
+  left: 0;
+  z-index: 25;
+  background: var(--surface);
+}
+
+/* Contrôles de zoom agenda */
+.gcal-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gcal-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Sélecteur d'heures lisible sur mobile (1/4 d'heure) */
+.time-picker-panel {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  padding: 8px;
+}
+
+.time-picker-hours {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.time-picker-quarters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tp-btn {
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tp-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+/* Recherche cliente dans la modale RDV */
+.client-search-results {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  max-height: 165px;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+
+.client-search-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.client-search-item:last-child { border-bottom: none; }
+.client-search-item.active {
+  background: var(--gold-light);
+  font-weight: 700;
+}
+
+.next-appt-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--gold-light);
+  border: 1px solid rgba(184, 134, 75, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
