@@ -1,4 +1,4 @@
-const CACHE_VERSION = "atelier-beaute-v4.7.0";
+const CACHE_VERSION = "atelier-beaute-v4.8.0";
 const ASSETS = [
   "./index.html",
   "./styles.css",
