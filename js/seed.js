@@ -1,8 +1,9 @@
 export const SERVICE_CATEGORIES = [
   "Soins Visage",
-  "Soins Main/Pied",
+  "Soins Mains/Pieds",
   "Massages",
   "Épilations",
+  "Forfaits Épilation",
   "Maquillage",
   "Beauté du Regard"
 ];
@@ -17,8 +18,19 @@ export const PAYMENT_METHODS = [
   "Bon clinique"
 ];
 
+export const DEFAULT_MESSAGE_TEMPLATES = {
+  relance:
+    "Bonjour {prenom} ✨\nC'est {institut}. Cela fait un petit moment que je ne me suis pas déplacée chez vous ! Souhaitez-vous réserver un créneau soin ou épilation à domicile cette semaine ?\nÀ très vite !",
+  saison:
+    "Bonjour {prenom} ✨\nOffrez-vous une parenthèse bien-être à la maison : Soin Visage Hydra-Éclat ou Massage Corps aux huiles tièdes. Dites-moi quel créneau vous arrangerait !",
+  creneau:
+    "Bonjour {prenom} 🌿\nUn créneau à domicile vient de se libérer dans votre secteur ({ville}). Faites-moi signe si vous souhaitez en profiter !",
+  anniversaire:
+    "Joyeux anniversaire {prenom} 🎂✨\nPour célébrer votre journée, {institut} vous offre -15 % sur votre prochain soin à domicile ce mois-ci !"
+};
+
 export const DEFAULT_STATE = {
-  version: "4.7.0",
+  version: "4.8.0",
   profile: {
     businessName: "Mon Institut",
     practitionerName: "Esthéticienne à Domicile",
@@ -27,6 +39,7 @@ export const DEFAULT_STATE = {
     siret: "",
     urssafRate: 21.2
   },
+  messageTemplates: { ...DEFAULT_MESSAGE_TEMPLATES },
   services: [
     {
       id: "srv_1",
@@ -34,7 +47,6 @@ export const DEFAULT_STATE = {
       category: "Soins Visage",
       duration: 60,
       price: 68,
-      description: "Double nettoyage, gommage enzymatique, modelage facial drainant et masque bio-cellulose.",
       active: true
     },
     {
@@ -43,25 +55,22 @@ export const DEFAULT_STATE = {
       category: "Soins Visage",
       duration: 75,
       price: 85,
-      description: "Massage liftant profond, stimulation des points d'acupression et sérum repulpant.",
       active: true
     },
     {
       id: "srv_3",
       name: "Beauté des Mains Complète & Semi-Permanent",
-      category: "Soins Main/Pied",
+      category: "Soins Mains/Pieds",
       duration: 60,
       price: 46,
-      description: "Limage, travail des cuticules, pose de vernis semi-permanent renforcé et huile nourrissante.",
       active: true
     },
     {
       id: "srv_4",
       name: "Soin Spa des Pieds & Pose Vernis",
-      category: "Soins Main/Pied",
+      category: "Soins Mains/Pieds",
       duration: 50,
       price: 48,
-      description: "Traitement anti-callosités doux, gommage, modelage plantaire et hydratation intense.",
       active: true
     },
     {
@@ -70,7 +79,6 @@ export const DEFAULT_STATE = {
       category: "Massages",
       duration: 60,
       price: 75,
-      description: "Modelage enveloppant aux huiles végétales tièdes sur table de massage installée à domicile.",
       active: true
     },
     {
@@ -79,16 +87,14 @@ export const DEFAULT_STATE = {
       category: "Massages",
       duration: 40,
       price: 52,
-      description: "Ciblé tensions dorsales et cervicales, manœuvres drainantes et délassantes.",
       active: true
     },
     {
       id: "srv_7",
       name: "Forfait Épilation Jambes Complètes + Maillot + Aisselles",
-      category: "Épilations",
+      category: "Forfaits Épilation",
       duration: 60,
       price: 52,
-      description: "Cire haute tolérance basse température, lotion apaisante post-épilation.",
       active: true
     },
     {
@@ -97,7 +103,6 @@ export const DEFAULT_STATE = {
       category: "Maquillage",
       duration: 45,
       price: 55,
-      description: "Teint lumineux longue tenue, mise en valeur du regard et des lèvres adaptée à l'occasion.",
       active: true
     },
     {
@@ -106,7 +111,6 @@ export const DEFAULT_STATE = {
       category: "Beauté du Regard",
       duration: 60,
       price: 58,
-      description: "Courbure naturelle durable, teinture intense et restructuration des sourcils.",
       active: true
     }
   ],
@@ -169,66 +173,7 @@ export const DEFAULT_STATE = {
       visitCount: 3
     }
   ],
-  appointments: [
-    {
-      id: "apt_1",
-      date: "2026-12-10",
-      startTime: "09:30",
-      clientId: "cli_1",
-      serviceIds: ["srv_1"],
-      duration: 60,
-      totalPrice: 68,
-      status: "paid",
-      paymentMethod: "CB",
-      paidDate: "2026-12-10",
-      notes: "Soin Hydra-Éclat réalisé avec masque apaisant."
-    },
-    {
-      id: "apt_2",
-      date: "2026-12-10",
-      startTime: "14:00",
-      clientId: "cli_2",
-      serviceIds: ["srv_7"],
-      duration: 60,
-      totalPrice: 52,
-      status: "pending",
-      paymentMethod: "En attente",
-      notes: ""
-    },
-    {
-      id: "apt_3",
-      date: "2026-12-10",
-      startTime: "16:30",
-      clientId: "cli_3",
-      serviceIds: ["srv_2"],
-      duration: 75,
-      totalPrice: 85,
-      status: "bon",
-      paymentMethod: "Bon clinique",
-      notes: "Séance avec bon clinique en cours."
-    },
-    {
-      id: "apt_4",
-      date: "2026-12-11",
-      startTime: "10:00",
-      clientId: "cli_1",
-      serviceIds: ["srv_3", "srv_9"],
-      duration: 120,
-      totalPrice: 104,
-      status: "confirmed",
-      paymentMethod: "",
-      notes: "Duo beauté des mains + beauté du regard."
-    }
-  ],
+  appointments: [],
   expenses: [],
-  campaigns: [
-    {
-      id: "cmp_1",
-      date: "2026-12-01",
-      title: "Relance épilation & soins d'hiver",
-      channel: "SMS",
-      recipientCount: 12,
-      preview: "Bonjour Camille, votre esthéticienne à domicile vous propose ses créneaux douceur de décembre..."
-    }
-  ]
+  campaigns: []
 };
